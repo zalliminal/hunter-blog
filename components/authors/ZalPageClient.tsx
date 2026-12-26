@@ -24,7 +24,7 @@ import {
 import { SiX, SiTelegram } from "react-icons/si";
 import { TbCurrencyEthereum } from "react-icons/tb";
 import type { Locale } from "@/lib/i18n";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import { getCategory, AUTHORS, getAuthorSignatureColors, getAuthorRole, getAuthorBio, getAuthorTagline } from "@/lib/categories_and_authors";
 import ZalBackground from "./ZalBackground";
 import Image from "next/image";
@@ -33,7 +33,7 @@ import { SiOwasp } from "react-icons/si";
 type Props = { 
   locale: Locale; 
   isFa: boolean;
-  posts: Post[];
+  posts: PostCard[];
 };
 
 // ─── Memoized Avatar ──────────────────────────────────────────────────────────
@@ -197,7 +197,7 @@ SocialLink.displayName = "SocialLink";
 const PostCard = React.memo(({
   post, isFa, locale, reduced, primaryColor,
 }: {
-  post: Post; isFa: boolean; locale: Locale; reduced: boolean | null; primaryColor: string;
+  post: PostCard; isFa: boolean; locale: Locale; reduced: boolean | null; primaryColor: string;
 }) => {
   const category = getCategory(post.category);
   

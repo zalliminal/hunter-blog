@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { FileSearch2, Search } from "lucide-react";
 import { BlogCard } from "@/components/blog-card";
-import type { Post } from "@/lib/blog";
 import type { SearchResult } from "@/hooks/useFilteredPosts";
 
 type Props = {

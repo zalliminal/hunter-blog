@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { SiX, SiTelegram } from "react-icons/si";
 import type { Locale } from "@/lib/i18n";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import { getCategory, AUTHORS, getAuthorSignatureColors, getAuthorRole, getAuthorBio, getAuthorTagline } from "@/lib/categories_and_authors";
 import MinimalParhamBackground from "./ParhamBackground";
 import Image from "next/image";
@@ -31,7 +31,7 @@ import { BiSolidCity, BiLogoGoLang, BiLogoPython, BiLogoPhp } from "react-icons/
 type Props = { 
   locale: Locale; 
   isFa: boolean;
-  posts: Post[];
+  posts: PostCard[];
 };
 
 // ─── Memoized Avatar ──────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ SocialLink.displayName = "SocialLink";
 const PostCard = React.memo(({
   post, isFa, locale, reduced, primaryColor,
 }: {
-  post: Post; isFa: boolean; locale: Locale; reduced: boolean | null; primaryColor: string;
+  post: PostCard; isFa: boolean; locale: Locale; reduced: boolean | null; primaryColor: string;
 }) => {
   const category = getCategory(post.category);
   

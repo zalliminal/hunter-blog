@@ -1,16 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
-import Fuse from "fuse.js";
-import type { Post } from "@/lib/blog";
+import Fuse, { type IFuseOptions } from "fuse.js";
+import type { PostCard } from "@/lib/blog";
 import type { SearchFilters } from "./useSearchState";
 
-const fuseOptions: Fuse.IFuseOptions<Post> = {
+const fuseOptions: IFuseOptions<PostCard> = {
   keys: [
-    { name: "title", weight: 0.45 },
-    { name: "description", weight: 0.30 },
+    { name: "title", weight: 0.5 },
+    { name: "description", weight: 0.35 },
     { name: "tags", weight: 0.15 },
-    { name: "content", weight: 0.10 },
   ],
   includeScore: true,
   threshold: 0.4,
@@ -19,12 +18,12 @@ const fuseOptions: Fuse.IFuseOptions<Post> = {
 };
 
 export type SearchResult = {
-  post: Post;
+  post: PostCard;
   score: number;
 };
 
 export function useFilteredPosts(
-  posts: Post[],
+  posts: PostCard[],
   filters: SearchFilters,
 ): SearchResult[] {
   const fuse = useMemo(() => new Fuse(posts, fuseOptions), [posts]);

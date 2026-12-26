@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FileSearch2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
-import type { GlossaryTerm } from "@/lib/glossary-helpers";
+import type { GlossaryTermPreview } from "@/lib/glossary-helpers";
 import { GlossaryCard } from "./glossary-card";
 import { useMemo, useState, useEffect, useRef } from "react";
 
@@ -15,7 +15,7 @@ type Filters = {
 };
 
 type Props = {
-  terms: GlossaryTerm[];
+  terms: GlossaryTermPreview[];
   filters: Filters;
   hasQuery: boolean;
   hasFilters: boolean;
@@ -89,7 +89,7 @@ export function GlossaryResults({
   const groupedTerms = useMemo(() => {
     if (hasQuery || hasFilters) return null;
     
-    const groups = new Map<string, GlossaryTerm[]>();
+    const groups = new Map<string, GlossaryTermPreview[]>();
 
     filteredTerms.forEach((term) => {
       const firstChar = term.term.charAt(0).toUpperCase();

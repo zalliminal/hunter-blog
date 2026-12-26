@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { BlogYearSection } from "@/components/blog-year-section";
 import { BlogCategoryFilter } from "@/components/blog-category-filter";
-import { getAllPosts, getPostsByCategory } from "@/lib/blog";
+import { getAllPosts, getPostsByCategory, toPostCard, type PostCard } from "@/lib/blog";
 import { getCategory, isCategoryId } from "@/lib/categories_and_authors";
 import type { Locale } from "@/lib/i18n";
 import { DEFAULT_LOCALE, isLocale, getDictionary } from "@/lib/i18n";
@@ -33,8 +33,8 @@ export async function generateMetadata({
 }
 
 
-function groupPostsByYear(posts: ReturnType<typeof getAllPosts>, locale: Locale) {
-  const grouped: Record<string, Record<string, typeof posts>> = {};
+function groupPostsByYear(posts: PostCard[], locale: Locale) {
+  const grouped: Record<string, Record<string, PostCard[]>> = {};
   posts.forEach((post) => {
     const date = new Date(post.date);
     const year = date.getFullYear().toString();
@@ -62,11 +62,11 @@ export default async function BlogIndexPage({
   const categoryId = isCategoryId(categoryParam) ? categoryParam : null;
 
   // Get posts — filtered by category if specified
-  let posts = getAllPosts(locale);
+  let posts: PostCard[] = getAllPosts(locale).map(toPostCard);
   let selectedCategory = null;
   
   if (categoryId) {
-    posts = getPostsByCategory(locale, categoryId);
+    posts = getPostsByCategory(locale, categoryId).map(toPostCard);
     selectedCategory = getCategory(categoryId);
   }
 

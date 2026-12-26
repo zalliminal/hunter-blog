@@ -2,14 +2,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { BlogCard } from "@/components/blog-card";
 import { AnimatedCard } from "@/components/animated/AnimatedCard";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import type { Locale } from "@/lib/i18n";
 
 export default function LatestPostsClient({
   posts,
   locale,
 }: {
-  posts: Post[];
+  posts: PostCard[];
   locale: Locale;
 }) {
   const prefersReduced = useReducedMotion();

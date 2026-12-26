@@ -1,5 +1,10 @@
 import { GlossaryTerm as GlossaryTermSheet } from "@/components/glossary/glossary-term-sheet";
-import { getGlossaryTermBySlug, getRelatedGlossaryTerms } from "@/lib/glossary";
+import {
+  getGlossaryTermBySlug,
+  getRelatedGlossaryTerms,
+  toGlossaryTermLink,
+  toGlossaryTermPreview,
+} from "@/lib/glossary";
 
 import type { Locale } from "@/lib/i18n";
 
@@ -23,11 +28,13 @@ export async function GlossaryTermMDX({
     return <span className="text-muted-foreground">{children}</span>;
   }
   
-  const relatedTerms = getRelatedGlossaryTerms(term, locale);
-  
+  const relatedTerms = getRelatedGlossaryTerms(term, locale).map(
+    toGlossaryTermLink,
+  );
+
   return (
     <GlossaryTermSheet
-      term={term}
+      term={toGlossaryTermPreview(term)}
       locale={locale}
       relatedTerms={relatedTerms}
     >

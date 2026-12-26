@@ -13,7 +13,10 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
-import type { GlossaryTerm as GlossaryTermType } from "@/lib/glossary-helpers";
+import type {
+  GlossaryTermLink as GlossaryTermLinkType,
+  GlossaryTermPreview as GlossaryTermType,
+} from "@/lib/glossary-helpers";
 import { getDifficultyColor } from "@/lib/glossary-helpers";
 import type { Locale } from "@/lib/i18n";
 
@@ -21,7 +24,7 @@ type GlossaryTermProps = {
   term: GlossaryTermType;
   locale: Locale;
   children: React.ReactNode;
-  relatedTerms?: GlossaryTermType[];
+  relatedTerms?: GlossaryTermLinkType[];
 };
 
 const difficultyLabels = {

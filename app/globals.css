@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: next-themes toggles `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Academy promo — matrix rain (CSS-only, transform-only, reduced-motion safe) */
 @keyframes academy-rain {
   from {

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale, NavDictionary } from "@/lib/i18n";
 import { LOCALES } from "@/lib/i18n";
 import { SiteSearchDialog } from "./site-search-dialog";
+import { ThemeToggle } from "./theme-toggle";
 import { motion, AnimatePresence } from "framer-motion";
 import { getDirection } from "@/lib/i18n";
 import {
@@ -80,6 +81,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           >
             <Search className="h-4 w-4" />
           </button>
+          <ThemeToggle compact label={dict.navTheme} />
           <LanguageSwitcher locale={locale} compact />
           <motion.button
             type="button"
@@ -227,6 +229,7 @@ function PrimaryNav({
         >
           <Search className="h-4 w-4" />
         </button>
+        <ThemeToggle label={dict.navTheme} />
         <LanguageSwitcher locale={locale} />
 
         {locale === "fa" && (

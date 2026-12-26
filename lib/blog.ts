@@ -98,6 +98,16 @@ export type Post = PostFrontmatter & {
   readingTime: number;
 };
 
+/**
+ * Serialisable post DTO for server → client component boundaries.
+ * `content` must stay on the server: only the blog post page renders it.
+ */
+export type PostCard = Omit<Post, "content">;
+
+export function toPostCard({ content: _content, ...post }: Post): PostCard {
+  return post;
+}
+
 // ─────────────────────────────────────────────
 // Internal helpers
 // ─────────────────────────────────────────────

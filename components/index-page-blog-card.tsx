@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import type { Locale } from "@/lib/i18n";
 import { Calendar, Clock, Tag, ArrowLeft, ArrowRight } from "lucide-react";
 import { getCategory, getAuthor } from "@/lib/categories_and_authors";
@@ -8,7 +8,7 @@ import { AnimatedCard } from "@/components/animated/AnimatedCard";
 import { useBlogCard } from "@/hooks/useBlogCard";
 
 type EnhancedBlogCardProps = {
-  post: Post;
+  post: PostCard;
   locale: Locale;
   index?: number;
   priority?: boolean;

@@ -25,6 +25,25 @@ export type GlossaryTerm = GlossaryFrontmatter & {
   url: string;
 };
 
+/**
+ * Client-safe glossary DTO for index cards, filters and the term drawer.
+ * Strips the MDX `content`, `relatedTerms` and `sources` fields.
+ */
+export type GlossaryTermPreview = Pick<
+  GlossaryTerm,
+  | "slug"
+  | "term"
+  | "abbreviation"
+  | "shortDefinition"
+  | "category"
+  | "tags"
+  | "difficulty"
+  | "url"
+>;
+
+/** Minimal related-term link used inside the glossary term drawer. */
+export type GlossaryTermLink = Pick<GlossaryTerm, "slug" | "term" | "url">;
+
 // Get difficulty badge colors (client-safe)
 export function getDifficultyColor(difficulty?: string) {
   switch (difficulty) {

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import type { GlossaryTerm } from "@/lib/glossary-helpers";
+import type { GlossaryTermPreview } from "@/lib/glossary-helpers";
 import type { Locale } from "@/lib/i18n";
 import { getDifficultyColor } from "@/lib/glossary-helpers";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 type GlossaryCardProps = {
-  term: GlossaryTerm;
+  term: GlossaryTermPreview;
   locale: Locale;
 };
 

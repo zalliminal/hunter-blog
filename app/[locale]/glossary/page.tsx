@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import type { Locale } from "@/lib/i18n";
 import { DEFAULT_LOCALE, isLocale, LOCALES } from "@/lib/i18n";
-import { getAllGlossaryTerms, getAllGlossaryCategories } from "@/lib/glossary";
+import {
+  getAllGlossaryTerms,
+  getAllGlossaryCategories,
+  toGlossaryTermPreview,
+} from "@/lib/glossary";
 import { GlossaryIndexClient } from "@/components/glossary/glossary-index-client";
 
 const FA_FONT_CLASS = "font-[family-name:var(--font-farsi)]";
@@ -57,8 +61,8 @@ export default async function GlossaryPage({
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
-  // Load ALL terms (no filtering)
-  const terms = getAllGlossaryTerms(locale);
+  // Load ALL terms (no filtering) — only send preview fields to the client
+  const terms = getAllGlossaryTerms(locale).map(toGlossaryTermPreview);
   const categories = getAllGlossaryCategories(locale);
 
   const fontClassName = locale === "fa" ? FA_FONT_CLASS : undefined;

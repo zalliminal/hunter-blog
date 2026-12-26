@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import type { Locale } from "@/lib/i18n";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
-import { getAllPosts, getTagSummaries } from "@/lib/blog";
+import { getAllPosts, getTagSummaries, toPostCard } from "@/lib/blog";
 import { SearchPageClient } from "@/components/search/SearchPageClient";
 
 const FA_FONT_CLASS = "font-[family-name:var(--font-farsi)]";
@@ -57,7 +57,7 @@ export default async function SearchPage({
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
-  const posts = getAllPosts(locale);
+  const posts = getAllPosts(locale).map(toPostCard);
   const tags = getTagSummaries(locale);
 
   // Fix #15: pass font class so Popover/Dropdown portals render with correct font

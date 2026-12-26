@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import type { Locale } from "@/lib/i18n";
-import type { GlossaryTerm } from "@/lib/glossary-helpers";
+import type { GlossaryTermPreview } from "@/lib/glossary-helpers";
 import { useDebounce } from "@/hooks/useDebounce";
 import { GlossarySearchInput } from "./glossary-search-input";
 import { GlossaryFilterBar } from "./glossary-filter-bar";
@@ -12,7 +12,7 @@ import { GlossaryResults } from "./glossary-results";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  terms: GlossaryTerm[];
+  terms: GlossaryTermPreview[];
   categories: string[];
   locale: Locale;
   fontClassName?: string;

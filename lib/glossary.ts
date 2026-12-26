@@ -5,7 +5,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import type { Locale } from "./i18n";
-import type { GlossaryTerm } from "./glossary-helpers";
+import type {
+  GlossaryTerm,
+  GlossaryTermLink,
+  GlossaryTermPreview,
+} from "./glossary-helpers";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -26,7 +30,34 @@ const GlossaryFrontmatterSchema = z.object({
 });
 
 // Re-export types from helpers for convenience
-export type { GlossaryTerm, GlossaryFrontmatter, GlossaryDifficulty } from "./glossary-helpers";
+export type {
+  GlossaryTerm,
+  GlossaryFrontmatter,
+  GlossaryDifficulty,
+  GlossaryTermPreview,
+  GlossaryTermLink,
+} from "./glossary-helpers";
+
+export function toGlossaryTermPreview(term: GlossaryTerm): GlossaryTermPreview {
+  return {
+    slug: term.slug,
+    term: term.term,
+    abbreviation: term.abbreviation,
+    shortDefinition: term.shortDefinition,
+    category: term.category,
+    tags: term.tags,
+    difficulty: term.difficulty,
+    url: term.url,
+  };
+}
+
+export function toGlossaryTermLink(term: GlossaryTerm): GlossaryTermLink {
+  return {
+    slug: term.slug,
+    term: term.term,
+    url: term.url,
+  };
+}
 
 function getLocaleDir(locale: Locale): string {
   return path.join(CONTENT_DIR, "glossary", locale);

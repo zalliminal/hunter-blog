@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import type { Locale } from "@/lib/i18n";
-import type { Post, TagSummary } from "@/lib/blog";
+import type { PostCard, TagSummary } from "@/lib/blog";
 import type { CategoryId, AuthorId } from "@/lib/categories_and_authors";
 import type { SortMode } from "@/hooks/useSearchState";
 import { useSearchState } from "@/hooks/useSearchState";
@@ -15,7 +15,7 @@ import { ActiveFilters } from "./ActiveFilters";
 import { SearchResults } from "./SearchResults";
 
 type Props = {
-  posts: Post[];
+  posts: PostCard[];
   tags: TagSummary[];
   locale: Locale;
   fontClassName?: string;

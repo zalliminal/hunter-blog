@@ -1,12 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import type { Locale } from "@/lib/i18n";
 import { getCategory, getAuthor } from "@/lib/categories_and_authors";
 import { useBlogCard } from "@/hooks/useBlogCard";
 
 type BlogCardProps = {
-  post: Post;
+  post: PostCard;
   locale: Locale;
   priority?: boolean;
 };

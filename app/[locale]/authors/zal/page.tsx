@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { isLocale, DEFAULT_LOCALE } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import ZalPageClient from "@/components/authors/ZalPageClient";
-import { getLatestPostsByAuthor } from "@/lib/blog";
+import { getLatestPostsByAuthor, toPostCard } from "@/lib/blog";
 import { AUTHORS } from "@/lib/categories_and_authors";
 import { getSiteUrl } from "@/lib/site";
 import { StructuredData } from "@/components/structured-data";
@@ -40,7 +40,7 @@ export default async function ZalPage({
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const isFa = locale === "fa";
-  const posts = getLatestPostsByAuthor(locale, "zal", 6);
+  const posts = getLatestPostsByAuthor(locale, "zal", 6).map(toPostCard);
   const siteUrl = getSiteUrl();
   const author = AUTHORS.zal;
 

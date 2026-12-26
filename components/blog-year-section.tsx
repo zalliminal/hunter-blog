@@ -3,12 +3,12 @@
 
 import { motion } from "framer-motion";
 import { EnhancedBlogCard } from "./index-page-blog-card";
-import type { Post } from "@/lib/blog";
+import type { PostCard } from "@/lib/blog";
 import type { Locale } from "@/lib/i18n";
 
 type BlogYearSectionProps = {
   year: string;
-  months: Record<string, Post[]>;
+  months: Record<string, PostCard[]>;
   locale: Locale;
   isFirst?: boolean;
 };

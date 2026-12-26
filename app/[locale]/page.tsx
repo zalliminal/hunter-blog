@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { DEFAULT_LOCALE, isLocale, getDictionary } from "@/lib/i18n";
-import { getPinnedPosts } from "@/lib/blog";
+import { getPinnedPosts, toPostCard } from "@/lib/blog";
 
 import HeroServer from "@/components/hero/HeroServer";
 import LatestPostsClient from "@/components/hero/LatestPostClient";
@@ -64,7 +64,7 @@ export default async function LocaleHomePage({
             {dict.nav.viewAllPosts}
           </Link>
         </div>
-        <LatestPostsClient posts={pinnedPosts} locale={locale} />
+        <LatestPostsClient posts={pinnedPosts.map(toPostCard)} locale={locale} />
       </section>
 
       {/* Academy promo — Farsi-only (shown on /fa only), server-rendered, zero JS */}
