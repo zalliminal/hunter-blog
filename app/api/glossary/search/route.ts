@@ -48,8 +48,10 @@ export async function GET(request: Request) {
   }
   
   // Load all terms (no server-side filtering - let client use Fuse.js)
-  const allTerms = getAllGlossaryTerms(locale);
-  const categories = getAllGlossaryCategories(locale);
+  const [allTerms, categories] = await Promise.all([
+    getAllGlossaryTerms(locale),
+    getAllGlossaryCategories(locale),
+  ]);
   
   const serialized = allTerms.map((term: GlossaryTerm) => ({
     slug: term.slug,

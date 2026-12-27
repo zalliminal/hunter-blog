@@ -2,47 +2,56 @@
 
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import type { Locale } from "@/lib/i18n";
 
-export function BackToTop() {
+export function BackToTop({ locale = "en" }: { locale?: Locale }) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       setIsVisible(window.scrollY > 400);
     };
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
+  const label = locale === "fa" ? "بازگشت به بالا" : "Back to top";
+
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-6 left-4 z-50
-                    flex h-9 w-9 items-center justify-center 
-                    rounded-md border border-muted-foreground/30 
-                    bg-background/50 backdrop-blur-sm 
-                    text-muted-foreground 
-                    transition-colors duration-300 
-                    hover:border-primary hover:text-primary hover:bg-primary/10 
-                    focus:outline-none focus:ring-2 focus:ring-primary/50"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 0.4, y: 0 }}
-          whileHover={{ opacity: 1, scale: 1.05 }}
-          exit={{ opacity: 0, y: 10 }}
-          aria-label="Back to top"
-        >
-          <ChevronUp className="h-5 w-5 font-mono" strokeWidth={2.5} />
-          <div className="absolute inset-0 -z-10 rounded-md bg-primary/20 blur-md opacity-0 transition-opacity duration-300 hover:opacity-50" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={scrollToTop}
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
+      aria-label={label}
+      title={label}
+      className={`fixed bottom-24 left-4 z-40 flex h-9 w-9 items-center justify-center rounded-md border border-muted-foreground/30 bg-background/50 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 md:bottom-6 ${
+        isVisible
+          ? "translate-y-0 opacity-40 hover:opacity-100"
+          : "pointer-events-none translate-y-2 opacity-0"
+      }`}
+    >
+      <ChevronUp className="h-5 w-5 font-mono" strokeWidth={2.5} aria-hidden="true" />
+      <span
+        className="absolute inset-0 -z-10 rounded-md bg-primary/20 opacity-0 blur-md transition-opacity duration-300 hover:opacity-50"
+        aria-hidden="true"
+      />
+    </button>
   );
 }

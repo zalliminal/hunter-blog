@@ -25,18 +25,18 @@ const DESC: Record<Locale, string> = {
  * Build an RSS 2.0 feed.
  * @param scope "fa" | "en" | "all" — locale-filtered or combined feed.
  */
-export function buildRssFeed(
+export async function buildRssFeed(
   scope: Locale | "all",
   feedPath: string,
-): string {
+): Promise<string> {
   const siteUrl = getSiteUrl();
   const feedUrl = `${siteUrl}${feedPath}`;
 
   let posts;
   if (scope === "all") {
-    posts = LOCALES.flatMap((locale) => getAllPosts(locale));
+    posts = (await Promise.all(LOCALES.map((locale) => getAllPosts(locale)))).flat();
   } else {
-    posts = getAllPosts(scope).filter((p) => p.lang === scope);
+    posts = (await getAllPosts(scope)).filter((p) => p.lang === scope);
   }
 
   posts.sort(
@@ -83,7 +83,7 @@ export function buildRssFeed(
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
     <image>
-      <url>${escapeXml(`${siteUrl}/og-default.png`)}</url>
+      <url>${escapeXml(`${siteUrl}/og-default.jpg`)}</url>
       <title>${escapeXml(channelTitle)}</title>
       <link>${escapeXml(siteUrl)}</link>
     </image>${itemsXml}

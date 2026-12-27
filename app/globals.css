@@ -24,6 +24,42 @@
   }
 }
 
+/* ── Dialog / overlay motion (CSS-only, reduced-motion safe) ───────── */
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-backdrop {
+  animation: overlay-fade-in 0.18s ease-out both;
+}
+
+.dialog-panel {
+  animation: dialog-pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-backdrop,
+  .dialog-panel {
+    animation: none;
+  }
+}
+
 
 :root {
   --background: oklch(1.0000 0 0);
@@ -266,19 +302,7 @@ code {
   line-height: 1.2;
 }
 
-.prose h2 {/* In your globals.css */
-.font-farsi {
-  font-family: var(--font-farsi), var(--font-sans);
-}
-
-/* Ensure RTL elements automatically use Farsi font */
-[dir="rtl"] .font-farsi,
-[lang="fa"] .font-farsi,
-[data-locale="fa"] .font-farsi {
-  font-family: var(--font-farsi), sans-serif;
-  direction: rtl;
-  text-align: right;
-}
+.prose h2 {
   font-size: var(--text-2xl);
   margin-top: 2.5rem; /* INCREASED */
   margin-bottom: 1.25rem; /* INCREASED */
@@ -418,6 +442,100 @@ code {
 
 [dir="rtl"] .font-farsi {
   font-family: var(--font-farsi), sans-serif;
+}
+
+/* Ensure Farsi font also applies on lang/locale-scoped helpers */
+[lang="fa"] .font-farsi,
+[data-locale="fa"] .font-farsi {
+  font-family: var(--font-farsi), sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== CODE BLOCKS (server-rendered Prism tokens) ===== */
+pre.code-block {
+  color: #393a34;
+  background-color: #f6f8fa;
+}
+
+.dark pre.code-block {
+  color: #f8f8f2;
+  background-color: #282a36;
+}
+
+pre.code-block code {
+  color: inherit;
+  background: transparent;
+}
+
+.token.empty {
+  display: inline-block;
+}
+
+/* Light theme roles (themes.github) */
+.tok-l-comment {
+  color: #999988;
+  font-style: italic;
+}
+.tok-l-namespace {
+  opacity: 0.7;
+}
+.tok-l-string {
+  color: #e3116c;
+}
+.tok-l-punctuation {
+  color: #393a34;
+}
+.tok-l-cyan {
+  color: #36acaa;
+}
+.tok-l-blue {
+  color: #00a4db;
+}
+.tok-l-keyword {
+  color: #00009f;
+}
+.tok-l-function {
+  color: #d73a49;
+}
+.tok-l-function-variable {
+  color: #6f42c1;
+}
+
+/* Dark theme roles (themes.dracula) — override light roles */
+.dark .tok-d-purple {
+  color: rgb(189, 147, 249);
+}
+.dark .tok-d-green {
+  color: rgb(80, 250, 123);
+}
+.dark .tok-d-red {
+  color: rgb(255, 85, 85);
+}
+.dark .tok-d-orange {
+  color: rgb(255, 184, 108);
+}
+.dark .tok-d-fg {
+  color: rgb(248, 248, 242);
+}
+.dark .tok-d-pink {
+  color: rgb(255, 121, 198);
+}
+.dark .tok-d-purple-italic {
+  color: rgb(189, 147, 249);
+  font-style: italic;
+}
+.dark .tok-d-comment {
+  color: rgb(98, 114, 164);
+}
+.dark .tok-d-yellow {
+  color: rgb(241, 250, 140);
+}
+/* Dracula leaves `namespace` unthemed — reset the light opacity. */
+.dark .tok-d-namespace {
+  opacity: 1;
+  color: inherit;
+  font-style: normal;
 }
 
 /* Drawer RTL Specific Fixes */

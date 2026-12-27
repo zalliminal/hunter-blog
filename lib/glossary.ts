@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import type { Locale } from "./i18n";
 import type {
   GlossaryTerm,
@@ -72,12 +74,15 @@ export function getAllGlossarySlugs(locale: Locale): string[] {
     .map((file) => file.replace(/\.mdx$/, ""));
 }
 
-export function getGlossaryTermBySlug(
+export const getGlossaryTermBySlug = cache(function getGlossaryTermBySlug(
   locale: Locale,
-  slug: string
+  slug: string,
 ): GlossaryTerm | null {
   const dir = getLocaleDir(locale);
-  const fullPath = path.join(dir, `${slug}.mdx`);
+  // Canonical slug is always the filename — frontmatter slugs may drift, but
+  // routes, alternates and relatedTerms all resolve against file paths.
+  const canonicalSlug = path.basename(slug, ".mdx");
+  const fullPath = path.join(dir, `${canonicalSlug}.mdx`);
   if (!fs.existsSync(fullPath)) return null;
 
   const source = fs.readFileSync(fullPath, "utf8");
@@ -93,32 +98,53 @@ export function getGlossaryTermBySlug(
 
   return {
     ...frontmatter,
+    slug: canonicalSlug,
+    // Both locales use identical filenames, so a translated term's slug is
+    // always the same canonical slug in the other locale.
+    translationSlug: frontmatter.hasTranslation
+      ? canonicalSlug
+      : frontmatter.translationSlug,
     locale,
     content,
-    url: `/${locale}/glossary/${frontmatter.slug}`,
+    url: `/${locale}/glossary/${canonicalSlug}`,
   };
-}
+});
 
-export function getAllGlossaryTerms(locale: Locale): GlossaryTerm[] {
+function readAllGlossaryTerms(locale: Locale): GlossaryTerm[] {
   const slugs = getAllGlossarySlugs(locale);
   const terms = slugs
     .map((slug) => getGlossaryTermBySlug(locale, slug))
     .filter((t): t is GlossaryTerm => !!t);
-  
+
   // Sort alphabetically by term name
   return terms.sort((a, b) => a.term.localeCompare(b.term, locale));
 }
 
-export function getGlossaryTermsByCategory(
+const getCachedAllGlossaryTerms = unstable_cache(
+  async (locale: Locale): Promise<GlossaryTerm[]> =>
+    readAllGlossaryTerms(locale),
+  ["glossary-all-terms"],
+  { revalidate: 3600, tags: ["glossary"] },
+);
+
+export const getAllGlossaryTerms = cache(
+  function getAllGlossaryTerms(locale: Locale): Promise<GlossaryTerm[]> {
+    return getCachedAllGlossaryTerms(locale);
+  },
+);
+
+export async function getGlossaryTermsByCategory(
   locale: Locale,
-  category: string
-): GlossaryTerm[] {
-  const terms = getAllGlossaryTerms(locale);
+  category: string,
+): Promise<GlossaryTerm[]> {
+  const terms = await getAllGlossaryTerms(locale);
   return terms.filter((term) => term.category === category);
 }
 
-export function getAllGlossaryCategories(locale: Locale): string[] {
-  const terms = getAllGlossaryTerms(locale);
+export async function getAllGlossaryCategories(
+  locale: Locale,
+): Promise<string[]> {
+  const terms = await getAllGlossaryTerms(locale);
   const categories = new Set<string>();
   terms.forEach((term) => {
     if (term.category) categories.add(term.category);
@@ -128,24 +154,24 @@ export function getAllGlossaryCategories(locale: Locale): string[] {
 
 export function getRelatedGlossaryTerms(
   term: GlossaryTerm,
-  locale: Locale
+  locale: Locale,
 ): GlossaryTerm[] {
   if (!term.relatedTerms || term.relatedTerms.length === 0) return [];
-  
+
   return term.relatedTerms
     .map((slug) => getGlossaryTermBySlug(locale, slug))
     .filter((t): t is GlossaryTerm => !!t);
 }
 
-export function searchGlossaryTerms(
+export async function searchGlossaryTerms(
   locale: Locale,
-  query: string
-): GlossaryTerm[] {
-  const terms = getAllGlossaryTerms(locale);
+  query: string,
+): Promise<GlossaryTerm[]> {
+  const terms = await getAllGlossaryTerms(locale);
   const lowerQuery = query.toLowerCase().trim();
-  
+
   if (!lowerQuery) return terms;
-  
+
   return terms.filter((term) => {
     const searchableText = [
       term.term,
@@ -157,7 +183,7 @@ export function searchGlossaryTerms(
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
-    
+
     return searchableText.includes(lowerQuery);
   });
 }

@@ -119,7 +119,7 @@ export default async function BlogPostPage({
 });
 
   // After — getAllPosts is cache()-wrapped, one read, everything derived
-const allPosts = getAllPosts(locale);
+const allPosts = await getAllPosts(locale);
 const index = allPosts.findIndex((p) => p.slug === post.slug);
 const previous = index > 0 ? allPosts[index - 1] : null;
 const next = index < allPosts.length - 1 ? allPosts[index + 1] : null;

@@ -118,8 +118,8 @@ function getLocaleDir(locale: Locale): string {
 
 // ─────────────────────────────────────────────
 // Core read functions
-// Wrapped with React cache() so multiple calls within the same
-// server request (e.g. layout + page) only hit the filesystem once.
+// Per-request dedupe via React cache(); the full post index is cached
+// across requests with unstable_cache (1h revalidate, "blog" tag).
 // ─────────────────────────────────────────────
 
 export const getAllPostSlugs = cache(function getAllPostSlugs(
@@ -163,7 +163,7 @@ export const getPostBySlug = cache(function getPostBySlug(
   };
 });
 
-export const getAllPosts = cache(function getAllPosts(locale: Locale): Post[] {
+function readAllPosts(locale: Locale): Post[] {
   const slugs = getAllPostSlugs(locale);
   const posts = slugs
     .map((slug) => getPostBySlug(locale, slug))
@@ -172,7 +172,19 @@ export const getAllPosts = cache(function getAllPosts(locale: Locale): Post[] {
   return posts.sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
-});
+}
+
+const getCachedAllPosts = unstable_cache(
+  async (locale: Locale): Promise<Post[]> => readAllPosts(locale),
+  ["blog-all-posts"],
+  { revalidate: 3600, tags: ["blog"] },
+);
+
+export const getAllPosts = cache(
+  function getAllPosts(locale: Locale): Promise<Post[]> {
+    return getCachedAllPosts(locale);
+  },
+);
 
 // ─────────────────────────────────────────────
 // Pinned posts
@@ -180,9 +192,9 @@ export const getAllPosts = cache(function getAllPosts(locale: Locale): Post[] {
 // in that order. Falls back to latest posts if a slug isn't found.
 // ─────────────────────────────────────────────
 
-export const getPinnedPosts = cache(function getPinnedPosts(
+export const getPinnedPosts = cache(async function getPinnedPosts(
   locale: Locale,
-): Post[] {
+): Promise<Post[]> {
   const slugs = PINNED_SLUGS[locale];
   const result: Post[] = [];
 
@@ -195,7 +207,7 @@ export const getPinnedPosts = cache(function getPinnedPosts(
 
   // If pinned slugs aren't found (e.g. draft), fall back to latest
   if (result.length === 0) {
-    return getAllPosts(locale).slice(0, 2);
+    return (await getAllPosts(locale)).slice(0, 2);
   }
 
   return result;
@@ -205,86 +217,119 @@ export const getPinnedPosts = cache(function getPinnedPosts(
 // Filtering helpers
 // ─────────────────────────────────────────────
 
-export function getLatestPosts(locale: Locale, limit = 2): Post[] {
-  return getAllPosts(locale).slice(0, limit);
+export async function getLatestPosts(
+  locale: Locale,
+  limit = 2,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).slice(0, limit);
 }
 
-export function getPostsByCategory(
+export async function getPostsByCategory(
   locale: Locale,
   categoryId: CategoryId,
-): Post[] {
-  return getAllPosts(locale).filter((post) => post.category === categoryId);
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter(
+    (post) => post.category === categoryId,
+  );
 }
 
-export function getPostsByAuthor(locale: Locale, authorId: AuthorId): Post[] {
-  return getAllPosts(locale).filter((post) => post.author === authorId);
+export async function getPostsByAuthor(
+  locale: Locale,
+  authorId: AuthorId,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter(
+    (post) => post.author === authorId,
+  );
 }
 
-export function getLatestPostsByAuthor(
+export async function getLatestPostsByAuthor(
   locale: Locale,
   authorId: AuthorId,
   limit = 6,
-): Post[] {
-  return getPostsByAuthor(locale, authorId).slice(0, limit);
+): Promise<Post[]> {
+  return (await getPostsByAuthor(locale, authorId)).slice(0, limit);
 }
 
-export function getPostsByTag(locale: Locale, tag: string): Post[] {
-  return getAllPosts(locale).filter((post) =>
+export async function getPostsByTag(
+  locale: Locale,
+  tag: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter((post) =>
     post.tags.some((t) => slugifyTag(t) === slugifyTag(tag)),
   );
 }
 
-export function getPostsByType(locale: Locale, type: PostType): Post[] {
-  return getAllPosts(locale).filter((post) => post.type === type);
+export async function getPostsByType(
+  locale: Locale,
+  type: PostType,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter((post) => post.type === type);
 }
 
-export function getPostsByDifficulty(
+export async function getPostsByDifficulty(
   locale: Locale,
   difficulty: DifficultyLevel,
-): Post[] {
-  return getAllPosts(locale).filter((post) => post.difficulty === difficulty);
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter(
+    (post) => post.difficulty === difficulty,
+  );
 }
 
-export function getPostsBySeries(locale: Locale, series: string): Post[] {
-  return getAllPosts(locale)
+export async function getPostsBySeries(
+  locale: Locale,
+  series: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale))
     .filter((post) => post.series === series)
     .sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0));
 }
 
-export function getPillarChildren(locale: Locale, pillarSlug: string): Post[] {
-  return getAllPosts(locale)
+export async function getPillarChildren(
+  locale: Locale,
+  pillarSlug: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale))
     .filter((post) => post.pillar === pillarSlug)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 }
 
-export function getAllPillarPosts(locale: Locale): Post[] {
+export function getAllPillarPosts(locale: Locale): Promise<Post[]> {
   return getPostsByType(locale, "pillar");
 }
 
-export function getPostsByTool(locale: Locale, tool: string): Post[] {
-  return getAllPosts(locale).filter((post) =>
+export async function getPostsByTool(
+  locale: Locale,
+  tool: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter((post) =>
     post.tools.some((t) => t.toLowerCase() === tool.toLowerCase()),
   );
 }
 
-export function getPostsBySkill(locale: Locale, skill: string): Post[] {
-  return getAllPosts(locale).filter((post) =>
+export async function getPostsBySkill(
+  locale: Locale,
+  skill: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter((post) =>
     post.skills.some((s) => s.toLowerCase() === skill.toLowerCase()),
   );
 }
 
-export function getPostsByCve(locale: Locale, cve: string): Post[] {
-  return getAllPosts(locale).filter((post) =>
+export async function getPostsByCve(
+  locale: Locale,
+  cve: string,
+): Promise<Post[]> {
+  return (await getAllPosts(locale)).filter((post) =>
     post.cves.some((c) => c.toUpperCase() === cve.toUpperCase()),
   );
 }
 
-export function getRelatedPosts(
+export async function getRelatedPosts(
   post: Post,
   locale: Locale,
   limit = 3,
-): Post[] {
-  const allPosts = getAllPosts(locale);
+): Promise<Post[]> {
+  const allPosts = await getAllPosts(locale);
   const related = allPosts.filter((p) => {
     if (p.slug === post.slug || !p.published) return false;
     return p.tags.some((tag) => post.tags.includes(tag));
@@ -315,8 +360,8 @@ export function slugifyTag(tag: string | null | undefined): string {
     });
 }
 
-export function getAllTags(locale: Locale): string[] {
-  const posts = getAllPosts(locale);
+export async function getAllTags(locale: Locale): Promise<string[]> {
+  const posts = await getAllPosts(locale);
   const tags = new Set<string>();
   posts.forEach((post) => post.tags.forEach((tag) => tags.add(tag)));
   return Array.from(tags).sort((a, b) => a.localeCompare(b));
@@ -328,8 +373,8 @@ export type TagSummary = {
   count: number;
 };
 
-export function getTagSummaries(locale: Locale): TagSummary[] {
-  const posts = getAllPosts(locale);
+export async function getTagSummaries(locale: Locale): Promise<TagSummary[]> {
+  const posts = await getAllPosts(locale);
   const map = new Map<string, TagSummary>();
 
   for (const post of posts) {
@@ -349,11 +394,11 @@ export function getTagSummaries(locale: Locale): TagSummary[] {
   );
 }
 
-export function getTagLabelBySlug(
+export async function getTagLabelBySlug(
   locale: Locale,
   slug: string,
-): string | null {
-  const tags = getTagSummaries(locale);
+): Promise<string | null> {
+  const tags = await getTagSummaries(locale);
   const found = tags.find((t) => t.slug === slug);
   return found ? found.label : null;
 }
@@ -367,8 +412,10 @@ export type ToolSummary = {
   count: number;
 };
 
-export function getAllToolSummaries(locale: Locale): ToolSummary[] {
-  const posts = getAllPosts(locale);
+export async function getAllToolSummaries(
+  locale: Locale,
+): Promise<ToolSummary[]> {
+  const posts = await getAllPosts(locale);
   const map = new Map<string, number>();
 
   for (const post of posts) {
@@ -392,8 +439,10 @@ export type SkillSummary = {
   count: number;
 };
 
-export function getAllSkillSummaries(locale: Locale): SkillSummary[] {
-  const posts = getAllPosts(locale);
+export async function getAllSkillSummaries(
+  locale: Locale,
+): Promise<SkillSummary[]> {
+  const posts = await getAllPosts(locale);
   const map = new Map<string, number>();
 
   for (const post of posts) {
@@ -419,11 +468,11 @@ export type SeriesSummary = {
   isComplete: boolean;
 };
 
-export function getSeriesBySlug(
+export async function getSeriesBySlug(
   locale: Locale,
   seriesSlug: string,
-): SeriesSummary | null {
-  const parts = getPostsBySeries(locale, seriesSlug);
+): Promise<SeriesSummary | null> {
+  const parts = await getPostsBySeries(locale, seriesSlug);
   if (parts.length === 0) return null;
 
   const total = parts[0].seriesTotal ?? parts.length;
@@ -432,21 +481,22 @@ export function getSeriesBySlug(
   return { slug: seriesSlug, parts, total, isComplete };
 }
 
-export function getAllSeries(locale: Locale): SeriesSummary[] {
-  const posts = getAllPosts(locale).filter((p) => p.series);
+export async function getAllSeries(locale: Locale): Promise<SeriesSummary[]> {
+  const posts = (await getAllPosts(locale)).filter((p) => p.series);
   const slugs = [...new Set(posts.map((p) => p.series as string))];
-  return slugs
-    .map((slug) => getSeriesBySlug(locale, slug))
-    .filter((s): s is SeriesSummary => s !== null);
+  const summaries = await Promise.all(
+    slugs.map((slug) => getSeriesBySlug(locale, slug)),
+  );
+  return summaries.filter((s): s is SeriesSummary => s !== null);
 }
 
-export function getSeriesNavigation(
+export async function getSeriesNavigation(
   post: Post,
   locale: Locale,
-): { prev: Post | null; next: Post | null } {
+): Promise<{ prev: Post | null; next: Post | null }> {
   if (!post.series) return { prev: null, next: null };
 
-  const parts = getPostsBySeries(locale, post.series);
+  const parts = await getPostsBySeries(locale, post.series);
   const index = parts.findIndex((p) => p.slug === post.slug);
 
   return {
@@ -482,20 +532,22 @@ export function getPostAuthorRole(authorId: AuthorId, locale: Locale): string {
 // Roadmap / Learning path helpers
 // ─────────────────────────────────────────────
 
-export function resolvePrerequisites(post: Post, locale: Locale): Post[] {
+export async function resolvePrerequisites(
+  post: Post,
+  locale: Locale,
+): Promise<Post[]> {
   if (post.prerequisites.length === 0) return [];
-  const all = getAllPosts(locale);
+  const all = await getAllPosts(locale);
   return post.prerequisites
     .map((slug) => all.find((p) => p.slug === slug))
     .filter((p): p is Post => p !== undefined);
 }
 
-export function getRoadmapPosts(
+export async function getRoadmapPosts(
   locale: Locale,
   difficulty: DifficultyLevel,
   excludeSlugs: string[] = [],
-): Post[] {
-  return getPostsByDifficulty(locale, difficulty).filter(
-    (p) => !excludeSlugs.includes(p.slug),
-  );
+): Promise<Post[]> {
+  const posts = await getPostsByDifficulty(locale, difficulty);
+  return posts.filter((p) => !excludeSlugs.includes(p.slug));
 }

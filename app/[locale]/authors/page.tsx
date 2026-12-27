@@ -22,7 +22,7 @@ export async function generateMetadata({
         ? "تیم تحقیقاتی کاولبز — پرهام فراتی و زال."
         : "KavLabs research team — Parham Forati and Zal.",
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     alternates: {

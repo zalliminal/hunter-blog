@@ -77,8 +77,6 @@ export type Author = {
   links: {
     twitter?: string;
     github?: string;
-    hackerone?: string;
-    immunefi?: string;
     telegram?: string;
   };
   /** i18n-friendly short tagline (one-liner) and signature colors */
@@ -191,12 +189,12 @@ export const AUTHORS: Record<AuthorId, Author> = {
       en: "Anonymous security researcher focused on blockchain and smart contract vulnerabilities. Hunting bugs in DeFi protocols and web applications. Collaborates with Parham on developer-focused breakdowns of real findings.",
       fa: "محقق امنیت ناشناس با تمرکز روی آسیب‌پذیری‌های بلاکچین و قراردادهای هوشمند. شکار باگ در پروتکل‌های DeFi و اپلیکیشن‌های وب. با پرهام روی تحلیل‌های Developer-focused از یافته‌های واقعی همکاری می‌کنم.",
     },
-    avatar: "/profiles/zal_profile.png",
+    avatar: "/profiles/zal_profile.webp",
     isAnonymous: false,
     links: {
-      twitter: "https://x.com/zal_handle", // replace with real handle
-      hackerone: "https://hackerone.com/zal", // replace with real profile
-      immunefi: "https://immunefi.com/profile/zal",
+      twitter: "https://x.com/kavlabs_official",
+      github: "https://github.com/zalliminal",
+      telegram: "https://t.me/kavlabs_official",
     },
     signature: {
       tagline: {
@@ -238,12 +236,12 @@ export const AUTHORS: Record<AuthorId, Author> = {
       en: "Security educator and developer who loves teaching — from programming basics to smart contract security. Collaborates with Zal to write developer-focused analyses of real vulnerabilities. All challenge solutions are open-source on GitHub.",
       fa: "مدرس امنیت و توسعه‌دهنده‌ای که آموزش دادن را دوست دارد — از مبانی برنامه‌نویسی تا امنیت قراردادهای هوشمند. با زال همکاری می‌کنم تا تحلیل‌های Developer-focused از آسیب‌پذیری‌های واقعی بنویسیم. تمام جواب‌ها open-source هستند.",
     },
-    avatar: "/profiles/parhamf_profile.png",
+    avatar: "/profiles/parhamf_profile.webp",
     isAnonymous: false,
     links: {
-      twitter: "https://x.com/parham_handle", // replace with real handle
-      github: "https://github.com/parham", // replace with real username
-      telegram: "https://t.me/parham_channel", // replace with real channel
+      twitter: "https://x.com/kavlabs_official",
+      github: "https://github.com/parhamf6",
+      telegram: "https://t.me/kavlabs_official",
     },
     signature: {
       tagline: {

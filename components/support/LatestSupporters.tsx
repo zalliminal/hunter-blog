@@ -253,7 +253,7 @@ export default function LatestSupporters({ isFa }: Props) {
                 .swiper-pagination-bullet {
                   width: 8px;
                   height: 8px;
-                  background: hsl(var(--muted-foreground) / 0.3);
+                  background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
                   opacity: 1;
                   transition: all 0.3s ease;
                 }

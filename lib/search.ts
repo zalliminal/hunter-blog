@@ -8,11 +8,14 @@ const fuseOptions: Fuse.IFuseOptions<Post> = {
   threshold: 0.4,
 };
 
-export function searchPosts(locale: Locale, query: string): Post[] {
+export async function searchPosts(
+  locale: Locale,
+  query: string,
+): Promise<Post[]> {
   const q = query.trim();
   if (q.length < 2) return [];
 
-  const posts = getAllPosts(locale);
+  const posts = await getAllPosts(locale);
   const fuse = new Fuse(posts, fuseOptions);
   const matches = fuse.search(q);
 

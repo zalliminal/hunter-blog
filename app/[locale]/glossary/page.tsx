@@ -30,8 +30,12 @@ export async function generateMetadata({
         ? "راهنمای جامع مفاهیم، اصطلاحات و تکنیک‌های امنیت سایبری"
         : "Comprehensive guide to cybersecurity concepts, terms, and techniques",
     robots: {
-      index: false,
+      index: true,
       follow: true,
+    },
+    alternates: {
+      canonical: `/${locale}/glossary`,
+      languages: { fa: "/fa/glossary", en: "/en/glossary", "x-default": "/fa/glossary" },
     },
   };
 }
@@ -62,8 +66,11 @@ export default async function GlossaryPage({
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
   // Load ALL terms (no filtering) — only send preview fields to the client
-  const terms = getAllGlossaryTerms(locale).map(toGlossaryTermPreview);
-  const categories = getAllGlossaryCategories(locale);
+  const [allTerms, categories] = await Promise.all([
+    getAllGlossaryTerms(locale),
+    getAllGlossaryCategories(locale),
+  ]);
+  const terms = allTerms.map(toGlossaryTermPreview);
 
   const fontClassName = locale === "fa" ? FA_FONT_CLASS : undefined;
 

@@ -7,6 +7,17 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (LOCALES as readonly string[]).includes(value);
 }
 
+/**
+ * Extracts the locale from the first path segment (e.g. "/en/blog/x" -> "en").
+ * Falls back to the default locale when the segment isn't a supported locale.
+ */
+export function getLocaleFromPathname(
+  pathname: string | null | undefined,
+): Locale {
+  const segment = pathname?.split(/[?#]/)[0].split("/").find(Boolean);
+  return isLocale(segment) ? segment : DEFAULT_LOCALE;
+}
+
 export function getDirection(locale: Locale): "ltr" | "rtl" {
   return locale === "fa" ? "rtl" : "ltr";
 }

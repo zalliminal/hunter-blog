@@ -1,6 +1,11 @@
+// app/[locale]/tags/[tagSlug]/page.tsx
 import type { Metadata } from "next";
 import { LOCALES, type Locale, DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
-import { getPostsByTag, getTagLabelBySlug, getTagSummaries } from "@/lib/blog";
+import {
+  getPostsByTag,
+  getTagLabelBySlug,
+  getTagSummaries,
+} from "@/lib/blog";
 import { BlogCard } from "@/components/blog-card";
 
 type PageParams = {
@@ -10,10 +15,14 @@ type PageParams = {
 
 export const dynamicParams = false;
 
-export function generateStaticParams(): PageParams[] {
-  return LOCALES.flatMap((locale) =>
-    getTagSummaries(locale).map((tag) => ({ locale, tagSlug: tag.slug })),
+export async function generateStaticParams(): Promise<PageParams[]> {
+  const params = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const tags = await getTagSummaries(locale);
+      return tags.map((tag) => ({ locale, tagSlug: tag.slug }));
+    }),
   );
+  return params.flat();
 }
 
 export async function generateMetadata({
@@ -23,22 +32,37 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale, tagSlug } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
-  const label = getTagLabelBySlug(locale, tagSlug) ?? tagSlug;
-  const title = locale === "fa" ? `پست‌ها با تگ «${label}»` : `Posts tagged “${label}”`;
+  const otherLocale: Locale = locale === "fa" ? "en" : "fa";
+  const [label, otherTags] = await Promise.all([
+    getTagLabelBySlug(locale, tagSlug),
+    getTagSummaries(otherLocale),
+  ]);
+  const tagLabel = label ?? tagSlug;
+  const title = locale === "fa" ? `پست‌ها با تگ «${tagLabel}»` : `Posts tagged “${tagLabel}”`;
   const description =
     locale === "fa"
       ? "نوشته‌هایی که به این موضوع نزدیک هستند."
       : "Posts that orbit around this topic.";
+  const hasPair = otherTags.some((tag) => tag.slug === tagSlug);
+
   return {
     title,
     description,
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     alternates: {
       canonical: `/${locale}/tags/${tagSlug}`,
-      languages: { fa: `/fa/tags/${tagSlug}`, en: `/en/tags/${tagSlug}`, "x-default": `/fa/tags/${tagSlug}` },
+      ...(hasPair
+        ? {
+            languages: {
+              fa: `/fa/tags/${tagSlug}`,
+              en: `/en/tags/${tagSlug}`,
+              "x-default": `/fa/tags/${tagSlug}`,
+            },
+          }
+        : {}),
     },
   };
 }
@@ -50,8 +74,8 @@ export default async function TagDetailPage({
 }) {
   const { locale: rawLocale, tagSlug } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
-  const label = getTagLabelBySlug(locale, tagSlug) ?? tagSlug;
-  const posts = getPostsByTag(locale, label);
+  const label = (await getTagLabelBySlug(locale, tagSlug)) ?? tagSlug;
+  const posts = await getPostsByTag(locale, label);
 
   return (
     <div className="space-y-6">

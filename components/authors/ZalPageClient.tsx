@@ -346,8 +346,8 @@ const specialties = [
 
   const socialLinks = [
     { icon: <SiX size={13} />, label: copy.socialX, handle: "x.com/kavlabs_official", href: AUTHORS.zal.links.twitter || "#" },
-    { icon: <Github size={13} />, label: copy.socialGithub, handle: "github.com/zalliminal", href: AUTHORS.zal.links.hackerone || "#" },
-    { icon: <SiTelegram size={15} />, label: copy.socialTelegram, handle: "t.me/kavlabs_official", href: AUTHORS.zal.links.immunefi || "#" },
+    { icon: <Github size={13} />, label: copy.socialGithub, handle: "github.com/zalliminal", href: AUTHORS.zal.links.github || "#" },
+    { icon: <SiTelegram size={15} />, label: copy.socialTelegram, handle: "t.me/kavlabs_official", href: AUTHORS.zal.links.telegram || "#" },
   ];
 
   return (

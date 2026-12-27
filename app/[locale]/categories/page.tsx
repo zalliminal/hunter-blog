@@ -23,7 +23,7 @@ export async function generateMetadata({
         ? "هر دسته بندی برای یک سطح مختلف از یادگیری طراحی شده."
         : "Each category is tailored for a different learning level.",
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     alternates: {
@@ -46,11 +46,13 @@ export default async function CategoriesPage({
   const dir = isRTL ? "rtl" : "ltr";
 
   // Get post count for each category
-  const categoriesWithCounts = CATEGORY_IDS.map((categoryId) => {
-    const category = getCategory(categoryId);
-    const postCount = getPostsByCategory(locale, categoryId).length;
-    return { category, postCount, categoryId };
-  });
+  const categoriesWithCounts = await Promise.all(
+    CATEGORY_IDS.map(async (categoryId) => {
+      const category = getCategory(categoryId);
+      const postCount = (await getPostsByCategory(locale, categoryId)).length;
+      return { category, postCount, categoryId };
+    }),
+  );
 
   const noPosts = locale === "fa" ? "هنوز پستی نیست" : "No posts yet";
   const viewPosts = locale === "fa" ? "نمایش پست‌ها" : "View posts";

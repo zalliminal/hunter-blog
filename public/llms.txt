@@ -6,39 +6,45 @@ Default audience: Persian-speaking security learners and practitioners. Secondar
 
 ## Site
 
-- Canonical: https://kavlabs.vercel.app/fa
-- English: https://kavlabs.vercel.app/en
+- Canonical: https://kavlabs.ir/fa
+- English: https://kavlabs.ir/en
 
 ## Feeds
 
-- Combined: https://kavlabs.vercel.app/rss.xml
-- Persian: https://kavlabs.vercel.app/fa/rss.xml
-- English: https://kavlabs.vercel.app/en/rss.xml
+- Combined: https://kavlabs.ir/rss.xml
+- Persian: https://kavlabs.ir/fa/rss.xml
+- English: https://kavlabs.ir/en/rss.xml
 
 ## Discovery files
 
-- HTML sitemap (auto): https://kavlabs.vercel.app/sitemap.xml
-- Robots: https://kavlabs.vercel.app/robots.txt
+- HTML sitemap (auto): https://kavlabs.ir/sitemap.xml
+- Robots: https://kavlabs.ir/robots.txt
 
 ## Sections
 
-- Blog posts: /fa/blog  |  /en/blog
-- Tags: /fa/tags  |  /en/tags
-- Categories: /fa/categories  |  /en/categories
-- Glossary (113 terms × 2 languages): /fa/glossary  |  /en/glossary
-- Team: /fa/authors  |  /en/authors
-- Support: /fa/support  |  /en/support
-- Changelog: /fa/changelog  |  /en/changelog
-- Search: /fa/search  |  /en/search
+- Blog index: https://kavlabs.ir/fa/blog  |  https://kavlabs.ir/en/blog
+- Tags: https://kavlabs.ir/fa/tags  |  https://kavlabs.ir/en/tags
+- Categories: https://kavlabs.ir/fa/categories  |  https://kavlabs.ir/en/categories
+- Glossary (113 terms × 2 languages): https://kavlabs.ir/fa/glossary  |  https://kavlabs.ir/en/glossary
+- Team: https://kavlabs.ir/fa/authors  |  https://kavlabs.ir/en/authors
+- Support: https://kavlabs.ir/fa/support  |  https://kavlabs.ir/en/support
+- Changelog: https://kavlabs.ir/fa/changelog  |  https://kavlabs.ir/en/changelog
+- Search: https://kavlabs.ir/fa/search  |  https://kavlabs.ir/en/search
 
 ## Authors
 
-- Parham Forati (parhamf): /fa/authors/parhamf  |  /en/authors/parhamf
-- Zal: /fa/authors/zal  |  /en/authors/zal
+- Parham Forati (parhamf): https://kavlabs.ir/fa/authors/parhamf  |  https://kavlabs.ir/en/authors/parhamf
+- Zal: https://kavlabs.ir/fa/authors/zal  |  https://kavlabs.ir/en/authors/zal
+
+## Key posts
+
+- Complete guide: https://kavlabs.ir/fa/blog/kavlabs-complete-guide  |  https://kavlabs.ir/en/blog/kavlabs-complete-guide
+- What is SSRF: https://kavlabs.ir/fa/blog/what-is-ssrf  |  https://kavlabs.ir/en/blog/what-is-ssrf
+- From exam cheating to cluster takeover: https://kavlabs.ir/fa/blog/from-exam-cheating-to-cluster-takeover  |  https://kavlabs.ir/en/blog/from-exam-cheating-to-cluster-takeover
 
 ## Elsewhere (sameAs)
 
-- GitHub: https://github.com/parhamf6/hunter-blog
+- GitHub: https://github.com/parhamf6
 - Telegram: https://t.me/kavlabs_official
 - X / Twitter: https://x.com/kavlabs_official
 

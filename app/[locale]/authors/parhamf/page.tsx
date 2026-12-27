@@ -40,7 +40,7 @@ export default async function ParhamPage({
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const isFa = locale === "fa";
-  const posts = getLatestPostsByAuthor(locale, "parhamf", 6).map(toPostCard);
+  const posts = (await getLatestPostsByAuthor(locale, "parhamf", 6)).map(toPostCard);
   const siteUrl = getSiteUrl();
   const author = AUTHORS.parhamf;
 
@@ -48,8 +48,6 @@ export default async function ParhamPage({
     author.links.twitter,
     author.links.github,
     author.links.telegram,
-    author.links.hackerone,
-    author.links.immunefi,
   ].filter((u): u is string => Boolean(u));
 
   const personJsonLd = {

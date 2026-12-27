@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const q = searchParams.get("q") ?? "";
 
-  const results = searchPosts(locale, q).slice(0, 8);
+  const results = (await searchPosts(locale, q)).slice(0, 8);
 
   return NextResponse.json({
     results: results.map((post) => ({

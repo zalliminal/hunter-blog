@@ -57,8 +57,11 @@ export default async function SearchPage({
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
-  const posts = getAllPosts(locale).map(toPostCard);
-  const tags = getTagSummaries(locale);
+  const [allPosts, tags] = await Promise.all([
+    getAllPosts(locale),
+    getTagSummaries(locale),
+  ]);
+  const posts = allPosts.map(toPostCard);
 
   // Fix #15: pass font class so Popover/Dropdown portals render with correct font
   const fontClassName = locale === "fa" ? FA_FONT_CLASS : undefined;

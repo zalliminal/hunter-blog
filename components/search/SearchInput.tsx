@@ -86,7 +86,7 @@ export function SearchInput({ value, onChange, isPending, locale, className }: P
           "placeholder:text-muted-foreground/60",
           "outline-none ring-0",
           "transition-all duration-200",
-          "focus:border-primary/60 focus:bg-background focus:shadow-[0_0_0_3px_hsl(var(--primary)/0.08)]",
+          "focus:border-primary/60 focus:bg-background focus:ring-4 focus:ring-primary/10",
           "[&::-webkit-search-cancel-button]:hidden",
           locale === "fa" && "pl-10 pr-11 text-right",
         )}

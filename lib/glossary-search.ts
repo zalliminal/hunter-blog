@@ -22,11 +22,11 @@ export type GlossarySearchFilters = {
   difficulty?: string;
 };
 
-export function searchGlossaryTerms(
+export async function searchGlossaryTerms(
   locale: Locale,
   filters: GlossarySearchFilters = {}
-): GlossaryTerm[] {
-  let terms = getAllGlossaryTerms(locale);
+): Promise<GlossaryTerm[]> {
+  let terms = await getAllGlossaryTerms(locale);
 
   // Filter by category
   if (filters.category) {

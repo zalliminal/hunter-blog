@@ -1,7 +1,7 @@
 // app/[locale]/not-found.tsx
+// In-layout 404 boundary for notFound() calls inside the [locale] segment.
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE, getDirection, type Locale } from "@/lib/i18n";
-import NotFoundClient from "@/components/not-found-client";
+import { LocaleNotFoundClient } from "@/components/locale-not-found";
 
 export const metadata: Metadata = {
   title: "404",
@@ -11,17 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function LocaleNotFound() {
-  const locale: Locale = DEFAULT_LOCALE;
-  const dir = getDirection(locale);
-
-  return (
-    <div
-      dir={dir}
-      data-locale={locale}
-      className="flex min-h-screen flex-col bg-background text-foreground"
-    >
-      <NotFoundClient locale={locale} />
-    </div>
-  );
+export default function LocaleNotFound() {
+  return <LocaleNotFoundClient />;
 }

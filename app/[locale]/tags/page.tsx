@@ -23,7 +23,7 @@ export async function generateMetadata({
         ? "همهٔ موضوعاتی که تا الان درباره‌شان نوشته‌ایم."
         : "Topics and themes that the blog keeps circling back to.",
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     alternates: {
@@ -40,7 +40,7 @@ export default async function TagsIndexPage({
 }) {
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
-  const tags = getTagSummaries(locale);
+  const tags = await getTagSummaries(locale);
 
   const isFa = locale === "fa";
 
@@ -50,10 +50,10 @@ export default async function TagsIndexPage({
       <div
         className="absolute inset-0 -z-10"
         style={{
-          backgroundColor: "hsl(var(--background))",
+          backgroundColor: "var(--background)",
           backgroundImage: `
-            linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-            linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)
+            linear-gradient(to right, var(--border) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--border) 1px, transparent 1px)
           `,
           backgroundSize: "6rem 4rem",
         }}
@@ -61,7 +61,8 @@ export default async function TagsIndexPage({
       <div
         className="absolute inset-x-0 top-0 -z-10 h-full w-full"
         style={{
-          background: `radial-gradient(circle 500px at 50% 200px, hsl(var(--primary) / 0.15), transparent)`,
+          background:
+            "radial-gradient(circle 500px at 50% 200px, color-mix(in oklch, var(--primary) 15%, transparent), transparent)",
         }}
       />
 

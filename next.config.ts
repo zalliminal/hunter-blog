@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Localized 404s: app/global-not-found.tsx bypasses app/[locale]/layout, so
+  // it can read the request locale without forcing every route to dynamic
+  // rendering (a headers() call in the root not-found would do that).
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

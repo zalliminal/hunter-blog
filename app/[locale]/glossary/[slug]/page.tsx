@@ -46,16 +46,33 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const url = `${siteUrl}${term.url}`;
 
+  const otherLocale: Locale = locale === "fa" ? "en" : "fa";
+  const otherSlug =
+    term.hasTranslation && term.translationSlug ? term.translationSlug : null;
+  const otherTerm = otherSlug
+    ? getGlossaryTermBySlug(otherLocale, otherSlug)
+    : null;
+  const faSlug = locale === "fa" ? term.slug : otherTerm?.slug;
+  const enSlug = locale === "en" ? term.slug : otherTerm?.slug;
+
   return {
     title: term.term,
     description: term.shortDefinition,
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     alternates: {
-      canonical: `/${locale}/glossary/${slug}`,
-      languages: { fa: `/fa/glossary/${slug}`, en: `/en/glossary/${slug}`, "x-default": `/fa/glossary/${slug}` },
+      canonical: `/${locale}/glossary/${term.slug}`,
+      ...(faSlug && enSlug
+        ? {
+            languages: {
+              fa: `/fa/glossary/${faSlug}`,
+              en: `/en/glossary/${enSlug}`,
+              "x-default": `/fa/glossary/${faSlug}`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: term.term,

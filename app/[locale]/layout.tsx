@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Suspense } from "react";
-import { SiteHeader } from "@/components/site-header";
-import { MobileBottomNav } from "@/components/site-header";
-import { LocaleTransition } from "@/components/locale-transition";
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -12,15 +8,17 @@ import {
   isLocale,
 } from "@/lib/i18n";
 import "../globals.css";
-import { SiteFooter } from "@/components/footer";
-import { BackToTop } from "@/components/back-to-top";
-import { NavigationProgress } from "@/components/NavigationProgress";
+import { LocaleChrome } from "@/components/locale-chrome";
 import { getSiteUrl } from "@/lib/site";
 import { StructuredData } from "@/components/structured-data";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+
+// Only the supported locales exist; unknown first segments (e.g. /foo) render
+// the localized 404 instead of silently falling back to the default locale.
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
@@ -57,7 +55,7 @@ export async function generateMetadata({
       siteName: brandName,
       locale: locale === "fa" ? "fa_IR" : "en_US",
       type: "website",
-      images: ["/og-default.png"],
+      images: ["/og-default.jpg"],
     },
     twitter: {
       card: "summary_large_image",
@@ -108,23 +106,21 @@ export default async function LocaleLayout(props: {
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href={
+            locale === "fa"
+              ? "/fonts/Vazirmatn[wght].woff2"
+              : "/fonts/Geist[wght].woff2"
+          }
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <StructuredData data={[websiteJsonLd, orgJsonLd]} />
       </head>
       <body className="bg-background text-foreground antialiased">
-        <div data-locale={locale} className="flex min-h-screen flex-col">
-          <SiteHeader locale={locale} dict={dict.nav} />
-          <Suspense fallback={null}>
-            <NavigationProgress />
-          </Suspense>
-          <LocaleTransition locale={locale}>
-            <main className="mx-auto max-w-5xl px-4 pb-16 pt-8 md:px-6">
-              {children}
-              <BackToTop />
-            </main>
-          </LocaleTransition>
-          <MobileBottomNav locale={locale} dict={dict.nav} />
-          <SiteFooter locale={locale} />
-        </div>
+        <LocaleChrome locale={locale}>{children}</LocaleChrome>
       </body>
     </html>
   );
