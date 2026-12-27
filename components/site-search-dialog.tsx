@@ -188,7 +188,7 @@ export function SiteSearchDialog({ locale, open, onOpenChange }: Props) {
         dir={dir}
         // On mobile: full-width with small horizontal padding, positioned higher.
         // On sm+: max-w-2xl centered with more padding.
-        className="dialog-panel fixed inset-x-0 top-[4vh] z-50 mx-auto w-full max-w-2xl px-2 outline-none sm:top-[8vh] sm:px-4"
+        className={`dialog-panel fixed inset-x-0 top-[4vh] z-50 mx-auto w-full max-w-2xl px-2 outline-none sm:top-[8vh] sm:px-4 ${isRTL ? "font-farsi" : ""}`}
       >
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xl sm:rounded-2xl">
 

@@ -27,7 +27,9 @@ export async function LocaleChrome({
       <Suspense fallback={null}>
         <NavigationProgress />
       </Suspense>
-      <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 md:px-6 md:pb-16">
+      {/* w-full + min-w-0 keep the flex item from expanding to its content's
+          min-content width (wide code blocks/tables) on small screens. */}
+      <main className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-28 pt-8 md:px-6 md:pb-16">
         {children}
         <BackToTop locale={locale} />
       </main>

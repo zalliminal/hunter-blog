@@ -73,7 +73,7 @@ export function PostToc({ items, locale }: Props) {
       {/* --- Desktop Sidebar --- */}
       <aside
         dir={dir}
-        className="sticky top-28 hidden h-[calc(100vh-8rem)] w-56 shrink-0 overflow-y-auto lg:block font-farsi"
+        className={`sticky top-28 hidden h-[calc(100vh-8rem)] w-56 shrink-0 overflow-y-auto lg:block ${isRtl ? "font-farsi" : ""}`}
       >
         <div className="space-y-3">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -136,14 +136,17 @@ export function PostToc({ items, locale }: Props) {
           <Button
             variant="outline"
             size="icon"
-            className="fixed bottom-6 right-6 z-40 h-10 w-10 rounded-full border-border bg-background/80 backdrop-blur-md shadow-lg transition-transform active:scale-95 lg:hidden font-farsi"
-            aria-label="Open table of contents"
+            className={`fixed bottom-7 right-2 z-40 h-10 w-10 rounded-full border-border bg-background/80 backdrop-blur-md shadow-lg transition-transform active:scale-95 md:bottom-6 md:right-6 lg:hidden ${isRtl ? "font-farsi" : ""}`}
+            aria-label={isRtl ? "باز کردن فهرست مطالب" : "Open table of contents"}
           >
             <ListTree className="h-4 w-4" />
           </Button>
         </DrawerTrigger>
 
-        <DrawerContent className="max-h-[50vh] lg:hidden font-farsi" dir={dir}>
+        <DrawerContent
+          className={`max-h-[50vh] lg:hidden ${isRtl ? "font-farsi" : ""}`}
+          dir={dir}
+        >
           <DrawerHeader className="pb-2">
             <div className="flex items-center justify-between">
               <DrawerTitle className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -153,7 +156,7 @@ export function PostToc({ items, locale }: Props) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 px-2 text-[11px] font-farsi"
+                  className={`h-7 px-2 text-[11px] ${isRtl ? "font-farsi" : ""}`}
                 >
                   {isRtl ? "بستن" : "Close"}
                 </Button>

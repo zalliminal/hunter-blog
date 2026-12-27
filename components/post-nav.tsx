@@ -28,7 +28,7 @@ export function PostNav({ locale, previous, next }: Props) {
       {previous ? (
         <Link
           href={`/${locale}/blog/${previous.slug}`}
-          className="group inline-flex max-w-xs items-center gap-2 text-muted-foreground hover:text-foreground"
+          className="group inline-flex max-w-full min-w-0 items-center gap-2 text-muted-foreground hover:text-foreground sm:max-w-xs"
         >
           <PrevIcon className="h-3 w-3" />
           <div className="flex flex-col">
@@ -45,7 +45,7 @@ export function PostNav({ locale, previous, next }: Props) {
       {next ? (
         <Link
           href={`/${locale}/blog/${next.slug}`}
-          className="group inline-flex max-w-xs items-center gap-2 text-muted-foreground hover:text-foreground sm:justify-end"
+          className="group inline-flex max-w-full min-w-0 items-center gap-2 text-muted-foreground hover:text-foreground sm:max-w-xs sm:justify-end"
         >
           <div className="flex flex-col text-right">
             {/* Changed */}

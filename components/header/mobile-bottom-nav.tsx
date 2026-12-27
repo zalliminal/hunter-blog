@@ -82,7 +82,10 @@ export function MobileBottomNav({
       <div
         className="grid rounded-2xl border border-border bg-card/90 p-1.5 text-card-foreground shadow-lg backdrop-blur-lg"
         style={{
-          gridTemplateColumns: `repeat(${links.length}, minmax(60px, 1fr))`,
+          // Leave 3.5rem on each side for the back-to-top and TOC buttons so
+          // all three can share the same bottom row, even on 320px screens.
+          width: `min(calc(100vw - 7rem), ${links.length * 60 + 12}px)`,
+          gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))`,
         }}
       >
         {links.map((link) => {
@@ -98,14 +101,14 @@ export function MobileBottomNav({
               href={link.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative flex min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 text-xs font-medium transition-colors",
+                "relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1.5 text-xs font-medium transition-colors",
                 isActive
                   ? "text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
               <link.icon className="h-4.5 w-4.5" aria-hidden="true" />
-              <span className="text-[10px] leading-none">{link.label}</span>
+              <span className="whitespace-nowrap text-[10px] leading-none">{link.label}</span>
               {isActive && (
                 <span
                   aria-hidden="true"

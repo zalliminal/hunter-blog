@@ -260,6 +260,13 @@ div[data-locale="fa"],
   text-align: right;
 }
 
+/* Body explicitly sets --font-sans above, which overrides the html[lang="fa"]
+   rule for everything appended directly to <body> (portals like the mobile
+   menu, search dialog and drawer). Restore the Farsi font at the body level. */
+html[lang="fa"] body {
+  font-family: var(--font-farsi), var(--font-sans);
+}
+
 /* Apply Farsi font to monospace/label elements in Farsi content */
 /* This ensures UI labels, badges, and non-code monospace text render correctly in Farsi */
 [lang="fa"] .font-mono:not(pre):not(code),
@@ -286,6 +293,17 @@ code {
   font-size: var(--text-base);
   line-height: 1.75; /* INCREASED */
   max-width: 70ch; /* Slightly narrower for better readability */
+  overflow-wrap: break-word;
+}
+
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 .prose p {

@@ -41,7 +41,7 @@ export function BackToTop({ locale = "en" }: { locale?: Locale }) {
       aria-hidden={!isVisible}
       aria-label={label}
       title={label}
-      className={`fixed bottom-24 left-4 z-40 flex h-9 w-9 items-center justify-center rounded-md border border-muted-foreground/30 bg-background/50 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 md:bottom-6 ${
+      className={`fixed bottom-7 left-2 z-40 flex h-10 w-10 items-center justify-center rounded-md border border-muted-foreground/30 bg-background/50 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 md:bottom-6 md:left-4 ${
         isVisible
           ? "translate-y-0 opacity-40 hover:opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

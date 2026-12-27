@@ -120,8 +120,8 @@ export function BlogArchive({
   };
 
   return (
-    <div className="min-h-screen" dir={dir}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+    <div dir={dir}>
+      <div className="max-w-4xl mx-auto space-y-10 sm:space-y-14">
         {/* ── HEADER ─────────────────────────────────────────────── */}
         <header className="space-y-8">
           {/* Icon + title */}

@@ -143,7 +143,7 @@ export const mdxComponents: MDXComponents = {
   img: (props) => (
     <img
       {...props}
-      className="my-6 rounded-xl border border-border object-cover"
+      className="my-6 h-auto max-w-full rounded-xl border border-border object-cover"
       alt={props.alt || "Blog post image"}
       loading="lazy"
     />

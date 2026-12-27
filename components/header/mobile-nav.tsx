@@ -121,7 +121,7 @@ function MobileMenu({
         aria-label={isFa ? "منوی ناوبری" : "Navigation menu"}
         tabIndex={-1}
         dir={dir}
-        className="dialog-panel fixed left-4 right-4 top-16 z-50 mx-auto max-w-md rounded-2xl border border-border bg-background/95 p-6 shadow-2xl outline-none backdrop-blur-2xl"
+        className={`dialog-panel fixed left-4 right-4 top-16 z-50 mx-auto max-h-[calc(100dvh-5rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background/95 p-6 shadow-2xl outline-none backdrop-blur-2xl ${isFa ? "font-farsi" : ""}`}
       >
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold uppercase tracking-[0.2em]">
